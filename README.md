@@ -1,6 +1,6 @@
-# Spartacist Days: An Alternate History
+# Testing Grounds
 
-> A Mod for Social Democracy: An Alternate History
+> Testing various things.
 
 ## Included Libraries
 

@@ -6,7 +6,9 @@ go-to: post_event if started = 1; start_menu if started = 0
 new-page: true
 go-to: start_menu_2
 
-= Spartacist Days: An Alternate History
+= Testing Grounds
+
+> Please see library "For Testing" for more.
 
 @start_menu_2
 

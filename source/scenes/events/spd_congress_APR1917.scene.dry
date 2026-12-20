@@ -1,0 +1,14 @@
+title: SPD Opposition Congress
+new-page: true 
+subtitle: Expelled members of the SPD have organized a congress.
+tags: event
+view-if: month = 4 and year = 1917
+go-to: uspd_formed if uspd_formed = 0
+max-visits: 1
+
+= Second National Conference of the anti-war Social Democratic Opposition
+
+The second national conference of the anti-war Social Democratic opposition, with 124 delegates and 15 members of the Reichstag, is held in Gotha. Hugo Haase, of the SPD and Georg Ledebour are elected chairmen of the newly formed USPD.
+
+We have agreed to join the USPD on the condition that we are politically independent. 
+

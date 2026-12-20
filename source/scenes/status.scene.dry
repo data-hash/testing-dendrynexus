@@ -1,0 +1,473 @@
+title: Status
+new-page: true
+is-special: true
+on-arrival: {!
+if (Q.unemployed) {
+    Q.unemployed_2 = Q.unemployed.toFixed(1);
+}
+if (Q.inflation) {
+    Q.inflation_2 = Q.inflation.toFixed(1);
+}
+Q.economic_growth_2 = '0';
+if (Q.economic_growth) {
+    Q.economic_growth_2 = Q.economic_growth.toFixed(1);
+}
+!}
+
+[? if kpd_formed = 0 and nov_revolution = 0 : <h1>Spartacus Group Leadership</h1> ?]
+[? if kpd_formed = 0 and nov_revolution = 1 : <h1>Spartacus League Leadership</h1> ?]
+[? if kpd_formed = 1 : <h1>KPD Leadership</h1> ?]
+<hr>
+
+[? if party_leader == "Karl Liebknecht & Rosa Luxemburg": <div class="statusPortraits"> <img src="img/portraits/karl_liebknecht_portrait.jpg" alt="Karl Liebknecht" class="statusPortraits images"> <img src="img/portraits/rosa_luxemburg_portrait.jpg" alt="Rosa Luxemburg" class="statusPortraits images"> </div> ?]
+[? if party_leader == "Karl Liebknecht & Rosa Luxemburg": <div style="display: flex;justify-content: left;"> <div style="text-align: center; width: 50%;"><strong>Karl Liebknecht</strong></div> <div style="text-align: center; width: 50%;"><strong>Rosa Luxemburg</strong></div> </div> ?]
+[? if party_leader == "Karl Liebknecht & Rosa Luxemburg": <div style="display: flex;justify-content: left;"> <div style="text-align: center; width: 50%; color: var(--unavailable-color); font-size: 0.8em;"><em>Imprisoned</em></div> <div style="text-align: center; width: 50%; color: var(--unavailable-color); font-size: 0.8em;"><em>Imprisoned</em></div> </div> ?]
+
+Next congress: [? if next_congress_month > 0 : [+ next_congress_month : month +] [+ next_congress_year +]?][? if next_congress_month = 0 : none scheduled?]
+
+[? if uspd_formed = 0 and kpd_formed = 0 : Currently in: the SPD ?]
+[? if uspd_formed = 1 and kpd_formed = 0 : Currently in: the USPD ?]
+
+[? if russian_revolution = 0 : Bolshevik relations: [+ bolshevik_relation : relationships +]?]
+[? if russian_revolution = 1 : Soviet relations: [+ soviet_relation : relationships +]?]
+
+Union strength: [+ union_strength : strength +]
+
+Union unrest: [+ union_unrest : dissent +]
+
+= Finances
+
+Resources available: [+ resources +]
+
+[? if kpd_in_government = 1 : Budget: [+ budget +] ?]
+
+Grassroots support: [+ grassroots_support : support +]
+
+Union support: [+ union_support : support +]
+
+Annual dues: [+ dues +]
+
+# SPD position: [? if spd_toleration : toleration ?][? if spd_in_government : in government - ?][? if spd_toleration == 0 and spd_in_government == 0 and spd_caretaker == 0 and burgfrieden == 0 : opposition ?][? if spd_caretaker : caretaker government ?][? if burgfrieden: political truce ?]
+# [? if in_weimar_coalition and spd_in_government: Weimar Coalition ?][? if in_grand_coalition and spd_in_government: Grand Coalition ?][? if in_popular_front and spd_in_government: Popular Front ?][? if in_left_front and spd_in_government: Left Front ?][? if in_spd_majority and spd_in_government: SPD majority ?][? if in_minority_government and spd_in_government: minority government ?][? if in_emergency_government and spd_in_government: emergency government ?]
+
+# [? if spd_in_government and not in_spd_majority and not in_left_front : Coalition dissent: [+ coalition_dissent : coalition_dissent +] ?]
+
+# [? if spd_in_government and (in_left_front or in_popular_front): KPD coalition dissent: [+ kpd_coalition_dissent : coalition_dissent +] ?]
+
+# = Public Opinion
+
+[? if kpd_formed = 1 and kpd_merge = 1 : <h1>Internal Factions of the KPD</h1> ?]
+
+[? if kpd_formed = 1 and kpd_merge = 1 : <span class="tooltip-text" data-tooltip="The Left wants to follow in the footsteps of the Bolsheviks, and seize power through revolution.">Left</span> strength: [+ left_strength : strength +], dissent: [+ left_dissent : dissent +] ?]
+
+[? if kpd_formed = 1 and kpd_merge = 1 : <span class="tooltip-text" data-tooltip="The Center oppose the war, and wish to pursue an immediate peace.">Center</span> strength: [+ center_strength : strength +], dissent: [+ center_dissent : dissent +] ?]
+
+[? if kpd_formed = 1 and kpd_merge = 1 : <span class="tooltip-text" data-tooltip="The Right (MSPD) support the war, however would like for it to end sooner rather than later.">Right</span> strength: [+ reformist_strength : strength +], dissent: [+ reformist_dissent : dissent +] ?]
+
+[? if kpd_formed = 1 and kpd_merge = 1 : [? if neorevisionism > 0 : Neorevisionist strength: [+ neorevisionist_strength : strength +], dissent: [+ neorevisionist_dissent : dissent +] ?] ?]
+
+= Economics
+
+Inflation: [+ inflation_2 +]%
+
+[? if black_thursday_seen = 1 : Unemployment: [+ unemployed_2 +]% ?]
+
+Economic growth: [+ economic_growth_2 +]%
+
+@politics
+
+= Inter-party Politics
+<hr>
+
+[? if kpd_formed = 1 : KPD <br>Leader: [+ kpd_leader +] <br>Ideology: [+ kpd_ideology +]?]
+
+[? if uspd_formed = 1 and kpd_formed = 0: USPD <br>Leader: [+ uspd_leader +] <br>Ideology: [+ uspd_ideology +]?]
+[? if uspd_formed = 1 and kpd_formed = 1: USPD <br>Leader: [+ uspd_leader +] <br>Ideology: [+ uspd_ideology +] <br>Relations: [+ uspd_relation : relationships +]?]
+
+[? if uspd_formed = 0 : SPD <br>Leader: [+ spd_leader +] <br>Ideology: [+ spd_ideology +] ?]
+[? if uspd_formed = 1 : [+ spd_name +] <br>Leader: [+ spd_leader +] <br>Ideology: [+ spd_ideology +] <br>Relations: [+ spd_relation : relationships +] ?]
+
+[+ ddp_name +] <br>Leader: [+ ddp_leader +] <br>Ideology: [+ ddp_ideology +] <br>Relations: [+ ddp_relation : relationships +]
+
+Z <br>Leader: [+ z_leader +] <br>Ideology: [+ z_ideology +] <br>Relations: [+ z_relation : relationships +]
+
+[+ dvp_name +] <br>Leader: [+ dvp_leader +] <br>Ideology: [+ dvp_ideology +] <br>Relations: [+ dvp_relation : relationships +]
+
+[+ dnvp_name +] <br>Leader: [+ dnvp_leader +] <br>Ideology: [+ dnvp_ideology +] <br>Relations: [+ dnvp_relation : relationships +]
+
+[? if nsdap_formed: NSDAP <br>Leader: [+ nsdap_leader +] <br>Ideology: [+ nsdap_ideology +] <br>Relations: [+ nsdap_relation : relationships +] ?]
+
+@paramilitaries
+on-arrival: {!
+if (Q.rb_strength) {
+    Q.rb_strength_2 = Q.rb_strength.toFixed(1);
+}
+if (Q.rfb_strength) {
+    Q.rfb_strength_2 = Q.rfb_strength.toFixed(1);
+}
+if (Q.sh_strength) {
+    Q.sh_strength_2 = Q.sh_strength.toFixed(1);
+}
+if (Q.sa_strength) {
+    Q.sa_strength_2 = Q.sa_strength.toFixed(1);
+}
+!}
+
+= Paramilitaries
+
+[? if reichsbanner_formed : <span class="tooltip-text" data-tooltip="The Reichsbanner Schwarz-Rot-Gold is a popular organization for defending democracy, mostly affiliated with the SPD.">Reichsbanner</span> Strength: [+ rb_strength_2 +] thousand?]
+
+[? if reichsbanner_formed : Reichsbanner Militarization: [+ rb_militancy : militancy +]?]
+
+[? if rfb_formed : <span class="tooltip-text" data-tooltip="The RFB (Rotfrontkämpferbund) is a communist group associated with the KPD.">RFB</span> Strength: [+ rfb_strength_2 +] thousand?]
+
+[? if rfb_formed : RFB Militarization: [+ rfb_militancy : militancy +]?]
+
+[? if stahlhelm_formed : <span class="tooltip-text" data-tooltip="The Stahlhelm is a right-wing organization of war veterans associated with the DNVP.">Stahlhelm</span> Strength: [+ sh_strength_2 +] thousand?]
+
+[? if stahlhelm_formed : Stahlhelm Militarization: [+ sh_militancy : militancy +]?]
+
+[? if sa_formed : <span class="tooltip-text" data-tooltip="The SA (Sturmabteilung) is the Nazi paramilitary.">SA</span> Strength: [+ sa_strength_2 +] thousand?]
+
+[? if sa_formed : SA Militarization: [+ sa_militancy : militancy +]?]
+
+[? if any_paramils_formed = 0: Currently no paramilitaries formed.?]
+
+= Official military/paramilitaries
+
+[? if nov_revolution = 1 : Reichswehr: [+ reichswehr_strength +] thousand troops.?]
+
+[? if nov_revolution = 1 : Reichswehr Loyalty: [+ reichswehr_loyalty : loyalty +]?]
+
+Prussian police: [+ prussian_police_strength +] thousand members.
+
+Prussian police loyalty: [+ prussian_police_loyalty : loyalty +]
+
+[? if spd_in_government : Interior police loyalty: [+ interior_police_loyalty : loyalty +] ?]
+
+@polls
+on-arrival: {!
+Q.pro_empire_disp = Math.round(Q.pro_empire);
+Q.pro_republic_disp = Math.round(Q.pro_republic);
+Q.nationalism_disp = Math.round(Q.nationalism);
+Q.socialism_disp = Math.round(Q.socialism);
+!}
+
+= Projected election results
+
+(if elections were to be held now):
+
+[? if kpd_formed = 1 : KPD: [+ kpd_votes +]%?]
+
+[? if uspd_formed = 1 : USPD: [+ uspd_votes +]%?]
+
+[+ spd_name +]: [+ spd_votes +]%
+
+[? if sapd_formed: SAPD: [+ sapd_votes +]% ?]
+
+[? if nov_revolution = 0 : Z: [+ z_votes +]%?]
+[? if nov_revolution = 1 : Z + BVP: [+ z_votes +]%?]
+
+[+ ddp_name +]: [+ ddp_votes +]%
+
+[+ dvp_name +]: [+ dvp_votes +]%
+
+[+ dnvp_name +]: [+ dnvp_votes +]%
+
+[? if nsdap_formed: NSDAP: [+ nsdap_votes +]%?]
+
+Others: [+ other_votes +]%
+
+= Public Opinion
+
+[? if nov_revolution = 0 : Support for the <b><span style="color: #000">Em<span style="color: #d4d4d4">pi<span style="color: #FF0000">re</span></b>: [+ pro_empire_disp +]%?]
+[? if nov_revolution = 1 : Support for the <b><span style="color: #000">Re</span><span style="color: #FF0000">pub</span><span style="color: #FFCC00">lic</span></b>: [+ pro_republic_disp +]%?]
+
+<span style="color: #9B0000">**Socialism**</span>: [+ socialism_disp : support +], [+ socialism_disp +]%
+
+<span style="color: #000000">**Nationalism**</span>: [+ nationalism_disp : support_inverted +], [+ nationalism_disp +]%
+
+**Detailed results for each demographic**
+
+Workers: [? if kpd_formed = 1 : KPD: [+ workers_kpd_display +]%,?] [? if uspd_formed: USPD: [+ workers_uspd_display +]%, ?] SPD: [+ workers_spd_display +]%, Z: [+ workers_z_display +]%, [+ ddp_name +]: [+ workers_ddp_display +]%, [+ dvp_name +]: [+ workers_dvp_display +]%; [+ dnvp_name +]: [+ workers_dnvp_display +]%,[? if nsdap_formed : NSDAP: [+ workers_nsdap_display +]%,?] Others: [+ workers_other_display +]% [? if sapd_formed: SAPD: [+ workers_sapd_display +]% ?]
+
+New Middle Class: [? if kpd_formed = 1 : KPD: [+ new_middle_kpd_display +]%,?] [? if uspd_formed: USPD: [+ new_middle_uspd_display +]%, ?] SPD: [+ new_middle_spd_display +]%, Z: [+ new_middle_z_display +]%, [+ ddp_name +]: [+ new_middle_ddp_display +]%, [+ dvp_name +]: [+ new_middle_dvp_display +]%; [+ dnvp_name +]: [+ new_middle_dnvp_display +]%,[? if nsdap_formed : NSDAP: [+ new_middle_nsdap_display +]%,?] Others: [+ new_middle_other_display +]% [? if sapd_formed: SAPD: [+ new_middle_sapd_display +]% ?]
+
+Old Middle Class:  [? if kpd_formed = 1 : KPD: [+ old_middle_kpd_display +]%,?] [? if uspd_formed: USPD: [+ old_middle_uspd_display +]%, ?] SPD: [+ old_middle_spd_display +]%, Z: [+ old_middle_z_display +]%, [+ ddp_name +]: [+ old_middle_ddp_display +]%, [+ dvp_name +]: [+ old_middle_dvp_display +]%; [+ dnvp_name +]: [+ old_middle_dnvp_display +]%,[? if nsdap_formed : NSDAP: NSDAP: [+ old_middle_nsdap_display +]%,?] Others: [+ old_middle_other_display +]% [? if sapd_formed: SAPD: [+ old_middle_sapd_display +]% ?]
+
+Rural: [? if kpd_formed = 1 : KPD: [+ rural_kpd_display +]%,?] [? if uspd_formed: USPD: [+ rural_uspd_display +]%, ?] SPD: [+ rural_spd_display +]%, Z: [+ rural_z_display +]%, [+ ddp_name +]: [+ rural_ddp_display +]%, [+ dvp_name +]: [+ rural_dvp_display +]%; [+ dnvp_name +]: [+ rural_dnvp_display +]%,[? if nsdap_formed : NSDAP: [+ rural_nsdap_display +]%,?] Others: [+ rural_other_display +]% [? if sapd_formed: SAPD: [+ rural_sapd_display +]% ?]
+
+Unemployed:  [? if kpd_formed = 1 : KPD: [+ unemployed_kpd_display +]%,?] [? if uspd_formed: USPD: [+ unemployed_uspd_display +]%, ?] SPD: [+ unemployed_spd_display +]%, Z: [+ unemployed_z_display +]%, [+ ddp_name +]: [+ unemployed_ddp_display +]%, [+ dvp_name +]: [+ unemployed_dvp_display +]%; [+ dnvp_name +]: [+ unemployed_dnvp_display +]%,[? if nsdap_formed : NSDAP: [+ unemployed_nsdap_display +]%,?] Others: [+ unemployed_other_display +]% [? if sapd_formed: SAPD: [+ unemployed_sapd_display +]% ?]
+
+Catholics:  [? if kpd_formed = 1 : KPD: [+ catholics_kpd_display +]%,?] [? if uspd_formed: USPD: [+ catholics_uspd_display +]%, ?] SPD: [+ catholics_spd_display +]%, Z: [+ catholics_z_display +]%, [+ ddp_name +]: [+ catholics_ddp_display +]%, [+ dvp_name +]: [+ catholics_dvp_display +]%; [+ dnvp_name +]: [+ catholics_dnvp_display +]%,[? if nsdap_formed : NSDAP: [+ catholics_nsdap_display +]%,?] Others: [+ catholics_other_display +]% [? if sapd_formed: SAPD: [+ catholics_sapd_display +]% ?]
+
+@government
+
+[? if president == "Wilhelm II" : <h1>Imperial Government</h1>?]
+<hr>
+
+# [? if president == "Wilhelm II" : <div><img src="img/portraits/Wilhelm_II_portrait.jpg" alt="Wilhelm II" style="width: 50%; display: block; margin-top: 5px; margin: auto; margin-bottom: 5px; border: 5px solid var(--card-border-color);"></div> ?]
+[? if president == "Wilhelm II" : <div class="statusPortraits"><img src="img/portraits/Wilhelm_II_portrait.jpg" alt="Wilhelm II" class="statusPortraits images"></div> ?]
+<div style="text-align: center;"><strong>[+ president +]</strong> (<span style="color: var(--president_party_color)"><strong>[+ president_party +]</strong></span>)</div>
+[? if president == "Wilhelm II" : <div style="text-align: center; color: var(--unavailable-color); font-size: 0.8em;"><em>Emperor</em></div>?]
+[? if nov_revolution = 1 : <div style="text-align: center; color: var(--unavailable-color); font-size: 0.8em;"><em>President</em></div>?]
+
+= Cabinet
+
+[? if chancellor == "Hollweg" : <div><img src="img/portraits/Bethmann_Hollweg_portrait.jpg" alt="Theobald von Bethmann Hollweg" style="width: 50%; display: block; margin-top: 5px; margin: auto; margin-bottom: 5px; border: 5px solid var(--card-border-color);"></div> ?]
+[? if chancellor == "Michaelis" : <div><img src="img/portraits/Georg_Michaelis.jpg" alt="Georg Michaelis" style="width: 50%; display: block; margin-top: 5px; margin: auto; margin-bottom: 5px; border: 5px solid var(--card-border-color);"></div> ?]
+<div style="text-align: center;"><strong>[+ chancellor +]</strong> (<span style="color: var(--chancellor_party_color)"><strong>[+ chancellor_party +]</span></strong>)</div>
+<div style="text-align: center; color: var(--unavailable-color); font-size: 0.8em;"><em>Chancellor</em></div>
+
+<div style="text-align: center;">Vice-chancellor: <br>[+ vice_chancellor +] (<span style="color: var(--vice_chancellor_party_color)"><strong>[+ vice_chancellor_party +]</span></strong>)</div>
+
+[? if month = 2 and year = 1919 : <div style="text-align: center;">Minister of Labor: <br>[+ labor_minister +] (<span style="color: var(--labor_minister_party_color)"><strong>[+ labor_minister_party +]</strong></span>)</div> ?]
+
+<div style="text-align: center;">Minister of the Interior: <br>[+ interior_minister +] (<span style="color: var(--interior_minister_party_color)"><strong>[+ interior_minister_party +]</strong></span>)</div>
+
+<div style="text-align: center;">Minister of Finance: <br>[+ finance_minister +] (<span style="color: var(--finance_minister_party_color)"><strong>[+ finance_minister_party +]</strong></span>)</div>
+
+[? if month = 10 and year = 1919 : <div style="text-align: center;">Minister of Economic: <br>[+ economic_minister +] (<span style="color: var(--economic_minister_party_color)"><strong>[+ economic_minister_party +]</strong></span>)</div> ?]
+
+<div style="text-align: center;">Minister of Justice: <br>[+ justice_minister +] (<span style="color: var(--justice_minister_party_color)"><strong>[+ justice_minister_party +]</strong></span>)</div>
+
+<div style="text-align: center;">Minister of Foreign Affairs: <br>[+ foreign_minister +] (<span style="color: var(--foreign_minister_party_color)"><strong>[+ foreign_minister_party +]</strong></span>)</div>
+
+[? if nov_revolution = 0 : <div style="text-align: center;">Minister of War: <br>[+ reichswehr_minister +] (<span style="color: var(--reichswehr_minister_party_color)"><strong>[+ reichswehr_minister_party +]</strong></span>)</div> ?]
+[? if nov_revolution = 1 : <div style="text-align: center;">Minister of Reichswehr: <br>[+ reichswehr_minister +] (<span style="color: var(--reichswehr_minister_party_color)"><strong>[+ reichswehr_minister_party +]</strong></span>)</div> ?]
+
+<div style="text-align: center;">Minister of Agriculture: <br>[+ agriculture_minister +] (<span style="color: var(--agriculture_minister_party_color)"><strong>[+ agriculture_minister_party +]</strong></span>)</div>
+
+@parliament
+on-arrival: {!
+
+Q.spd_seats = Math.round(Q.spd_r*Q.reichstag_seats);
+let spdPer = (Q.spd_seats / (Q.reichstag_seats * 100)) * 100
+Q.spd_per = spdPer.toFixed(1)
+
+Q.uspd_seats = Math.round(Q.uspd_r*Q.reichstag_seats);
+let uspdPer = (Q.uspd_seats / (Q.reichstag_seats * 100)) * 100
+Q.uspd_per = uspdPer.toFixed(1)
+
+Q.sapd_seats = Math.round(Q.sapd_r*Q.reichstag_seats);
+let sapdPer = (Q.sapd_seats / (Q.reichstag_seats * 100)) * 100
+Q.sapd_per = sapdPer.toFixed(1)
+
+Q.kpd_seats = Math.round(Q.kpd_r*Q.reichstag_seats);
+let kpdPer = (Q.kpd_seats / (Q.reichstag_seats * 100)) * 100
+Q.kpd_per = kpdPer.toFixed(1)
+
+Q.z_seats = Math.round(Q.z_r*Q.reichstag_seats);
+let zPer = (Q.z_seats / (Q.reichstag_seats * 100)) * 100
+Q.z_per = zPer.toFixed(1)
+
+Q.bvp_seats = Math.round(Q.bvp_r*Q.reichstag_seats);
+let bvpPer = (Q.bvp_seats / (Q.reichstag_seats * 100)) * 100
+Q.bvp_per = bvpPer.toFixed(1)
+
+Q.ddp_seats = Math.round(Q.ddp_r*Q.reichstag_seats);
+let ddpPer = (Q.ddp_seats / (Q.reichstag_seats * 100)) * 100
+Q.ddp_per = ddpPer.toFixed(1)
+
+Q.other_seats = Math.round(Q.other_r*Q.reichstag_seats);
+let otherPer = (Q.other_seats / (Q.reichstag_seats * 100)) * 100
+Q.other_per = otherPer.toFixed(1)
+
+Q.dvp_seats = Math.round(Q.dvp_r*Q.reichstag_seats);
+let dvpPer = (Q.dvp_seats / (Q.reichstag_seats * 100)) * 100
+Q.dvp_per = dvpPer.toFixed(1)
+
+Q.dnvp_seats = Math.round(Q.dnvp_r*Q.reichstag_seats);
+let dnvpPer = (Q.dnvp_seats / (Q.reichstag_seats * 100)) * 100
+Q.dnvp_per = dnvpPer.toFixed(1)
+
+Q.nsdap_seats = Math.round(Q.nsdap_r*Q.reichstag_seats);
+let nsdapPer = (Q.nsdap_seats / (Q.reichstag_seats * 100)) * 100
+Q.nsdap_per = nsdapPer.toFixed(1)
+
+if (Q.pp_dissolved == 0) {Q.pp_seats = Math.round(4.5*Q.reichstag_seats)}
+if (Q.pp_dissolved == 1) {Q.pp_seats = 0}
+
+if (Q.dhp_dissolved == 0) {Q.dhp_seats = Math.round(1.25*Q.reichstag_seats)}
+if (Q.dhp_dissolved == 1) {Q.dhp_seats = 0}
+
+if (Q.elp_dissolved == 0) {Q.elp_seats = Math.round(2.25*Q.reichstag_seats)}
+if (Q.elp_dissolved == 1) {Q.elp_seats = 0}
+
+if (Q.bb_dissolved == 0) {Q.bb_seats = Math.round(1.75*Q.reichstag_seats)}
+if (Q.bb_dissolved == 1) {Q.bb_seats = 0}
+
+if (Q.drp_dissolved == 0) {Q.drp_seats = Math.round(3.5*Q.reichstag_seats)}
+if (Q.drp_dissolved == 1) {Q.drp_seats = 0}
+
+if (Q.ansem_dissolved == 0) {Q.ansem_seats = Math.round(2.5*Q.reichstag_seats)}
+if (Q.ansem_dissolved == 1) {Q.ansem_seats = 0}
+
+Q.total_seats = (Q.spd_seats + Q.uspd_seats + Q.sapd_seats + Q.kpd_seats + Q.z_seats + Q.bvp_seats + Q.ddp_seats + Q.other_seats + Q.dvp_seats + Q.dnvp_seats + Q.nsdap_seats + Q.pp_seats + Q.dhp_seats + Q.elp_seats + Q.bb_seats + Q.drp_seats + Q.ansem_seats) 
+
+!}
+on-display: {!
+/* TODO: potentially move to a js script for ease of access and cleaner code */
+const data_st = []
+
+// Testing
+
+function getRootColor(variable) {
+    const root = document.documentElement;
+    const rootStyles = window.getComputedStyle(root);
+    let color = rootStyles.getPropertyValue(variable).trim();
+    return color
+}
+
+function _addStatusParty(id, legend, seats, color) {
+    if (seats && seats > 0) data_st.push({id: id, legend: legend, name: legend, seats: seats, color: color});
+}
+
+if (Q.kpd_formed && Q.kpd_r) {_addStatusParty('kpd', "KPD", Q.kpd_seats, getRootColor('--kpd_color'))}
+if (Q.uspd_formed) {_addStatusParty('uspd', "USPD", Q.uspd_seats, getRootColor('--uspd_color'))}
+if (Q.spd_r) {_addStatusParty('spd', "SPD", Q.spd_seats, getRootColor('--spd_color'))}
+if (Q.sapd_r && Q.sapd_formed) {_addStatusParty('sapd', "SAPD", Q.sapd_seats, getRootColor('--sapd_color'))} /* Before or after SPD? Dont feel like googling rn */
+
+if (Q.other_r) {_addStatusParty('other', "SPD", Q.other_seats, getRootColor('--other_color'))}
+
+if (Q.pp_dissolved == 0) {_addStatusParty('pp', "PP", Q.pp_seats, getRootColor('--pp_color'))}
+if (Q.dhp_dissolved == 0) {_addStatusParty('dhp', "DHP", Q.dhp_seats, getRootColor('--dhp_color'))}
+if (Q.elp_dissolved == 0) {_addStatusParty('elp', "ELP", Q.elp_seats, getRootColor('--elp_color'))}
+if (Q.bb_dissolved == 0) {_addStatusParty('bb', "BB", Q.bb_seats, getRootColor('--bb_color'))}
+
+if (Q.ddp_r && Q.ddp_name_change == 0) {_addStatusParty('fvp', Q.ddp_name, Q.ddp_seats, getRootColor('--ddp_color'))}
+if (Q.ddp_r && Q.ddp_name_change == 1) {_addStatusParty('ddp', Q.ddp_name, Q.ddp_seats, getRootColor('--ddp_color'))}
+
+if (Q.z_r) {_addStatusParty('z', "Z", Q.z_seats, getRootColor('--z_color'))}
+if (Q.bvp_r && Q.bvp_formed) {_addStatusParty('bvp', "BVP", Q.bvp_seats, getRootColor('--bvp_color'))}
+
+if (Q.dvp_r && Q.dvp_name_change == 0) {_addStatusParty('nlp', Q.dvp_name, Q.dvp_seats, getRootColor('--dvp_color'))}
+if (Q.dvp_r && Q.dvp_name_change == 1) {_addStatusParty('dvp', Q.ddp_name, Q.ddp_seats, getRootColor('--dvp_color'))}
+
+if (Q.drp_dissolved == 0) {_addStatusParty('drp', "DRP", Q.drp_seats, getRootColor('--drp_color'))}
+
+if (Q.dnvp_r && Q.dnvp_name_change == 0) {_addStatusParty('dkp', Q.dnvp_name, Q.dnvp_seats, getRootColor('--dnvp_color'))}
+if (Q.dnvp_r && Q.dnvp_name_change == 1) {_addStatusParty('dnvp', Q.dnvp_name, Q.dnvp_seats, getRootColor('--dnvp_color'))}
+
+if (Q.ansem_dissolved == 0) {_addStatusParty('dsp', "DvP", Q.ansem_seats, getRootColor('--ansem_color'))}
+if (Q.nsdap_formed && Q.nsdap_banned == 0 && Q.nsdap_r) {_addStatusParty('nsdap', "NSDAP", Q.nsdap_seats, getRootColor('--nsdap_color'))}
+
+Q.parliament_diagram = data_st
+
+if (d3 && window && Q.started) {
+    // get screen width
+    var data = Q.parliament_diagram
+    var width = 500;
+    var height = 500;
+    /*
+    var screenWidth = document.getElementById('qualities').offsetWidth;
+    if (screenWidth < width - 50) {
+        width = screenWidth - 50;
+        height = width;
+        document.getElementById("reichstag_st").style.height = screenWidth/2 + "px"; 
+    }*/
+    var reichstag_st = d3.parliament();
+    reichstag_st.width(width).height(height).innerRadiusCoef(0.4);
+    reichstag_st.enter.fromCenter(false).smallToBig(false);
+    reichstag_st.exit.toCenter(false).bigToSmall(false);
+
+    var svg = d3.select("#reichstag_st")
+        .datum(data)
+        .call(reichstag_st);
+
+    var bbox = svg.node().getBBox();
+    var padding = 10; // small buffer so seat edges aren't clipped
+
+    svg
+        .attr("viewBox",
+            `${bbox.x - padding} ${bbox.y - padding} ${bbox.width + padding * 2} ${bbox.height + padding * 2}`
+        )
+        .attr("preserveAspectRatio", "xMidYMid meet")
+        .attr("width", null)
+        .attr("height", null)
+        .style("width", "100%")
+        .style("max-width", "500px")
+        .style("height", "auto")
+        .style("display", "block");
+}
+!}
+
+<h1>Reichstag</h1>
+<hr>
+
+[? if president_reichstag == "Johannes Kaempf" : <div><img src="img/portraits/Johannes_Kaempf.jpg" alt="Johannes Kaempf" style="width: 50%;display: block;margin: auto;margin-top: 5px;margin-bottom: 5px;border: 5px solid var(--card-border-color);"></div> ?]
+<div style="text-align: center;">**[+ president_reichstag +]** (<span style="color: var(--president_reichstag_color)"><strong>[+ president_reichstag_party +]</strong></span>)</div>
+[? if nov_revolution = 0 and interim_government = 0 : <div style="text-align: center; color: var(--unavailable-color); font-size: 0.8em;"><em>President of the Reichstag</em></div> ?]
+[? if nov_revolution = 1 and interim_government = 1 : <div style="text-align: center; color: var(--unavailable-color); font-size: 0.8em;"><em>President of the Weimar National Assembly</em></div> ?]
+
+<div id="statusParliamentContainer">
+<div style="display: flex; justify-content: center; align-items: center; width: 100%;">{!<svg id="reichstag_st"> </svg>!} </div>
+<div style="position: absolute; bottom: 0; left: 0; width: 100%;"><b><h1>[+ total_seats +]</h1></b></div>
+</div>
+
+{!<table id="statusTable1" style="margin: 0 auto; table-layout: fixed; width: 100%;">!}
+
+{!<thead>!}
+{!<tr><th scope="col">Party</th><th scope="col">Seats</th><th scope="col">Status</th></tr>!}
+{!</thead>!}
+
+{!<tbody>!}
+
+[? if kpd_formed = 1 : {!<tr><th scope="row"><div class="box" style='background-color: var(--kpd_color); outline: 2px; outline-style: solid;'> </div> !} KPD: {!</th><td>!} <strong>[+ kpd_seats +]</strong> <strong>([+ kpd_per +]%)</strong> {!</td><td>!} [? if kpd_in_government = 0: <span style="color: #CC0000;">Opp.</span>?][? if kpd_in_government = 1: <span style="color: #009900;">Gov.</span>?] {!</td></tr>!} ?]
+
+[? if uspd_formed = 1 and kpd_formed = 0: {!<tr><th scope="row"><div class="box" style='background-color: var(--uspd_color); outline: 2px; outline-style: solid;'> </div> !} USPD: {!</th><td>!} <strong>[+ uspd_seats +]</strong> <strong>([+ uspd_per +]%)</strong> {!</td><td>!} [? if uspd_in_government = 0: <span style="color: #CC0000;">Opp.</span>?][? if uspd_in_government = 1: <span style="color: #009900;">Gov.</span>?] {!</td></tr>!} ?]
+[? if uspd_formed = 1 and kpd_formed = 1: {!<tr><th scope="row"><div class="box" style='background-color: var(--uspd_color);'> </div> !} USPD: {!</th><td>!} [+ uspd_seats +] ([+ uspd_per +]%) {!</td><td>!} [? if uspd_in_government = 0: <span style="color: #CC0000;">Opp.</span>?][? if uspd_in_government = 1: <span style="color: #009900;">Gov.</span>?] {!</td></tr>!} ?]
+
+[? if uspd_formed = 0 : {!<tr><th scope="row"><div class="box" style='background-color: var(--spd_color); outline: 2px; outline-style: solid;'> </div> !} SPD: {!</th><td>!} <strong>[+ spd_seats +]</strong> <strong>([+ spd_per +]%)</strong> {!</td><td>!} [? if spd_in_government = 0: <span style="color: #CC0000;">Opp.</span>?][? if spd_in_government = 1: <span style="color: #009900;">Gov.</span>?] {!</td></tr>!} ?]
+[? if uspd_formed = 1 : {!<tr><th scope="row"><div class="box" style='background-color: var(--spd_color);'> </div> !} [+ spd_name +]: {!</th><td>!} [+ spd_seats +] ([+ spd_per +]%) {!</td><td>!} [? if spd_in_government = 0: <span style="color: #CC0000;">Opp.</span>?][? if spd_in_government = 1: <span style="color: #009900;">Gov.</span>?] {!</td></tr>!} ?]
+
+{!<tr><th scope="row"><div class="box" style='background-color: var(--other_color);'> </div> !} Others: {!</th><td>!} [+ other_seats +] ([+ other_r +]%) {!</td><td>!} [? if other_in_government = 0: <span style="color: #CC0000;">Opp.</span>?][? if other_in_government = 1: <span style="color: #009900;">Gov.</span>?] {!</td></tr>!}
+
+[? if pp_dissolved = 0 : {!<tr><th scope="row"><div class="box" style='background-color: #D49797;'> </div> !} PP: {!</td><td>!} [+ pp_seats +] (4.5%) {!</td><td>!} <span style="color: #CC0000;">Opp.</span> {!</td></tr>!} ?]
+
+[? if dhp_dissolved = 0 : {!<tr><th scope="row"><div class="box" style='background-color: #333FFF;'> </div> !} DHP: {!</td><td>!} [+ dhp_seats +] (1.3%) {!</td><td>!} <span style="color: #CC0000;">Opp.</span> {!</td></tr>!} ?]
+
+[? if elp_dissolved = 0 : {!<tr><th scope="row"><div class="box" style='background-color: #000;'> </div> !} ELP: {!</th scope="row"><td>!} [+ elp_seats +] (2.3%) {!</td><td>!} <span style="color: #CC0000;">Opp.</span> {!</td></tr>!} ?]
+
+[? if bb_dissolved = 0 : {!<tr><th scope="row"><div class="box" style='background-color: #008B45;'> </div> !} BB: {!</th><td>!} [+ bb_seats +] (1.8%) {!</td><td>!} <span style="color: #CC0000;">Opp.</span> {!</td></tr>!} ?]
+
+{!<tr><th scope="row"><div class="box" style='background-color: var(--ddp_color);'> </div> !} [+ ddp_name +]: {!</th><td>!} [+ ddp_seats +] ([+ ddp_per +]%) {!</td><td>!} [? if ddp_in_government = 0: <span style="color: #CC0000;">Opp.</span>?][? if ddp_in_government = 1: <span style="color: #009900;">Gov.</span>?] {!</td></tr>!}
+
+{!<tr><th scope="row"><div class="box" style='background-color: var(--z_color);'> </div> !} Z: {!</th><td>!} [+ z_seats +] ([+ z_per +]%) {!</td><td>!} [? if z_in_government = 0: <span style="color: #CC0000;">Opp.</span>?][? if z_in_government = 1: <span style="color: #009900;">Gov.</span>?] {!</td></tr>!}
+
+[? if nov_revolution = 1 : {!<tr><th scope="row"><div class="box" style='background-color: var(--bvp_color);'> </div> !} BVP: {!</th><td>!} [+ bvp_seats +] ([+ bvp_per +]%) {!</td><td>!} [? if bvp_in_government = 0: <span style="color: #CC0000;">Opp.</span>?][? if bvp_in_government = 1: <span style="color: #009900;">Gov.</span>?] {!</td></tr>!} ?]
+
+{!<tr><th scope="row"><div class="box" style='background-color: var(--dvp_color);'> </div> !} [+ dvp_name +]: {!</th><td>!} [+ dvp_seats +] ([+ dvp_per +]%) {!</td><td>!} [? if dvp_in_government = 0: <span style="color: #CC0000;">Opp.</span>?][? if dvp_in_government = 1: <span style="color: #009900;">Gov.</span>?] {!</td></tr>!}
+
+[? if drp_dissolved = 0 : {!<tr><th scope="row"><div class="box" style='background-color: #00C0ff;'> </div> !} DRP: {!</th><td>!} [+ drp_seats +] (3.5%) {!</td><td>!} <span style="color: #CC0000;">Opp.</span> {!</td></tr>!} ?]
+
+{!<tr><th scope="row"><div class="box" style='background-color: var(--dnvp_color);'> </div> !} [+ dnvp_name +]: {!</th><td>!} [+ dnvp_seats +] ([+ dnvp_per +]%) {!</td><td>!} [? if dnvp_in_government = 0: <span style="color: #CC0000;">Opp.</span>?][? if dnvp_in_government = 1: <span style="color: #009900;">Gov.</span>?] {!</td></tr>!}
+
+[? if ansem_dissolved = 0 : {!<tr><th scope="row"><div class="box" style='background-color: #8B5A2B;'> </div> !} DvP: {!</th><td>!} [+ ansem_seats +] (2.5%) {!</td><td>!} <span style="color: #CC0000;">Opp.</span> {!</td></tr>!} ?]
+
+[? if nsdap_formed = 1 : {!<tr><th scope="row"><div class="box" style='background-color: var(--nsdap_color);'> </div> !} NSDAP: {!</th><td>!} [+ nsdap_seats +] ([+ nsdap_per +]%) {!</td><td>!} [? if nsdap_in_government = 0: <span style="color: #CC0000;">Opp.</span>?][? if nsdap_in_government = 1: <span style="color: #009900;">Gov.</span>?] {!</td></tr>!} ?]
+
+{!<tbody>!}
+{!</table>!}
+
+[? if spd_in_government = 1 : Budget: [+ budget +] ?]
+
+<div style="text-align: center;"><span>Next election: [+ next_election_month : month +] [+ next_election_year +]</span></div>
+
+@map
+
+[? if nov_revolution = 0 : <h1>Map of the <span style="color: #000"><strong>German Empire</strong></h1>?]
+
+[? if great_war_over = 0: <div style="display: flex; justify-content: center; align-items: center;"> <img src="img/German_Empire_states_map.svg" alt="Map of the German Empire"></div>?]
+
+<div> 
+<div style="text-align: center;">
+[? if real_started = 1 : <h1><a href="#" onclick="window.dendryUI.dendryEngine.goToScene('regions'); return false;" style="display: inline-block; padding: 4px 10px; border: 1px solid #431; color: #431; font-size: 1em; cursor: pointer; font-family: Georgia, serif; text-transform: uppercase; letter-spacing: 0.05em;">Regions</a></h1> ?]
+</div>
+</div>
+
+@emergency
+
+placeholder
+
+<img src="img/placeholder.jpg" alt="You weren't meant to see this!" width="auto" height="auto">

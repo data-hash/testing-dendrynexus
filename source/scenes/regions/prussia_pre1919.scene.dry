@@ -1,0 +1,22 @@
+title: Prussia
+subtitle: Kingdom of Prussia
+view-if: nov_revolution = 0
+new-page: true
+tags: regions
+on-arrival: {!
+
+!}
+
+= Kingdom of Prussia
+
+<hr>
+
+<div style="display: flex; align-items: center; gap: 20px;">
+    <img src="img/maps/PrussiaMap1918.svg" alt="Map of Prussia" style="width: 200px;">
+    Prussia text WIP
+<div>
+
+- @return: Back
+
+@return
+go-to: regions

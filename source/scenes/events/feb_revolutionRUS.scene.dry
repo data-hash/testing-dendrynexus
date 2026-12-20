@@ -1,0 +1,37 @@
+title: February Revolution in Russia
+subtitle: The Russian monarch has fallen.
+view-if: month = 2 and year = 1917
+new-page: true
+max-visits: 1
+on-arrival: {!
+	Q.soviet_relation = 35
+	Q.feb_revolution = 1
+!}
+tags: event
+
+= The February Revolution
+
+After much instability in the previous months in Russia it has boiled over, and the Tsar has stepped down. With the Tsar's son refusing to take the throne, and the monarchy is over. 
+
+A Provisional Government is formed, however the workers have formed their own councils. It is doubted that this situation will last long.
+
+We could take advantage of this to print more pamphlets advocating for the overthrow of the government.
+
+- @pamphlets: Print pamphlets calling for revolution.
+- @nothing: Do nothing.
+
+@pamphlets
+subtitle: -1 resources
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: {!
+	Q.resources -= 1
+	Q.workers_spd += 3*(1-Q.dissent)
+	Q.union_support += 4*(1-Q.dissent)
+!}
+
+The pamphlets were somewhat effective, due to suppression from the Party and from the State.
+
+@nothing
+
+We will watch the events in Russia with great interest.
